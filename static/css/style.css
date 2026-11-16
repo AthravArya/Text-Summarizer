@@ -1,0 +1,458 @@
+
+/* ======================================
+   1. LIGHT AND DARK THEME
+====================================== */
+
+:root {
+    --bg: #f3f5fb;
+    --card: #ffffff;
+    --input: #f8f9fd;
+    --text: #1c2437;
+    --muted: #68738a;
+    --border: #e1e6f0;
+    --primary: #5b5ce2;
+    --primary-hover: #4748c7;
+    --summary-bg: #f0f1ff;
+    --shadow: 0 5px 22px rgba(30, 40, 80, 0.07);
+}
+
+[data-theme="dark"] {
+    --bg: #10131d;
+    --card: #191e2b;
+    --input: #222838;
+    --text: #f1f3f9;
+    --muted: #a5aec0;
+    --border: #30394b;
+    --primary: #8989ff;
+    --primary-hover: #a5a5ff;
+    --summary-bg: #252644;
+    --shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
+
+
+/* ======================================
+   2. GLOBAL STYLING
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ======================================
+   3. HEADER
+====================================== */
+
+.main-header {
+    width: 100%;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.header-container {
+    width: 100%;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo-section h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.subtitle {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ======================================
+   4. NAVIGATION
+====================================== */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.theme-toggle {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/* ======================================
+   5. FULL-WIDTH MAIN CONTENT
+====================================== */
+
+.container {
+    width: 100%;
+    max-width: none;
+    padding: 35px 5%;
+    margin: 0 auto;
+    flex: 1;
+}
+
+
+/* ======================================
+   6. CONTENT CARDS
+====================================== */
+
+.card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px 40px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s, color 0.3s;
+}
+
+.card h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.description {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+
+/* ======================================
+   7. TEXT INPUT AREA
+====================================== */
+
+#text-input {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    padding: 22px;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    resize: vertical;
+    outline: none;
+    transition: 0.25s;
+}
+
+#text-input::placeholder {
+    color: var(--muted);
+}
+
+#text-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(91, 92, 226, 0.12);
+}
+
+
+/* ======================================
+   8. BUTTONS
+====================================== */
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 14px 28px;
+    border-radius: 9px;
+    border: none;
+
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* ======================================
+   9. ERROR MESSAGE
+====================================== */
+
+.error-message {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 9px;
+    background: #feecec;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+
+/* ======================================
+   10. GENERATED SUMMARY BOX
+====================================== */
+
+.output-card {
+    border-left: 5px solid var(--primary);
+}
+
+.output-card h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.summary-box {
+    width: 100%;
+    background: var(--summary-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-top: 10px;
+}
+
+.summary-box p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================
+   11. ABOUT SECTION
+====================================== */
+
+.about-content {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.about-content h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-content ul {
+    padding-left: 25px;
+    margin-top: 12px;
+}
+
+.about-content li {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.about-content strong {
+    color: var(--text);
+}
+
+
+/* ======================================
+   12. SCREEN READER LABEL
+====================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ======================================
+   13. FOOTER
+====================================== */
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 25px 15px;
+    text-align: center;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ======================================
+   14. TABLET RESPONSIVENESS
+====================================== */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        padding: 20px 4%;
+    }
+
+    .container {
+        padding: 28px 4%;
+    }
+
+    .card {
+        padding: 28px;
+    }
+}
+
+
+/* ======================================
+   15. MOBILE RESPONSIVENESS
+====================================== */
+
+@media (max-width: 600px) {
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 5%;
+    }
+
+    .logo-section h1 {
+        font-size: 23px;
+    }
+
+    .navigation {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .container {
+        padding: 20px 4%;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    #text-input {
+        min-height: 230px;
+        padding: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .summary-box {
+        padding: 18px;
+    }
+
+    .summary-box p {
+        font-size: 15px;
+    }
+
+}

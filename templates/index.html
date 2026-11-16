@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Summarizer</title>
+
+    <!-- Linking CSS using Flask Jinja2 syntax -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Apply saved theme before page rendering -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+
+            <div class="logo-section">
+                <h1>AI Text Summarizer</h1>
+                <p class="subtitle">
+                    Simplify long text using Natural Language Processing
+                </p>
+            </div>
+
+            <nav class="navigation">
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+
+                <button type="button"
+                        class="theme-toggle"
+                        id="themeToggle">
+                    🌙 Dark Mode
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Input Card -->
+        <section class="card">
+
+            <h2>Summarize Your Text</h2>
+
+            <p class="description">
+                Enter or paste your text below and let AI Text Summarizer
+                generate a short and meaningful summary for you.
+            </p>
+
+            <!-- Summarization Form -->
+            <form action="/" method="POST" class="summarizer-form">
+
+                <label for="text-input" class="sr-only">
+                    Enter your text
+                </label>
+
+                <textarea
+                    id="text-input"
+                    name="text"
+                    rows="10"
+                    placeholder="Paste your text here..."
+                    required>{{ input_text }}</textarea>
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn btn-primary">
+                        Summarize Text
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="clearButton">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Error Message -->
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- Summary Output -->
+        {% if summary %}
+
+        <section class="card output-card">
+
+            <h2>Generated Summary</h2>
+
+            <div class="summary-box">
+                <p>{{ summary }}</p>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- About Section -->
+        <section class="card" id="about">
+
+            <h2>About This Project</h2>
+
+            <div class="about-content">
+
+                <p>
+                    AI Text Summarizer is a Natural Language Processing
+                    based application that helps users shorten long
+                    paragraphs into concise and meaningful summaries.
+                </p>
+
+                <p>
+                    The application uses a TF-IDF based extractive
+                    summarization technique to identify important
+                    sentences from the input text.
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <ul>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>Natural Language Toolkit (NLTK)</li>
+                    <li>TF-IDF</li>
+                    <li>HTML and CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            AI Text Summarizer | NLP Mini Project
+        </p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Get HTML elements
+        const themeToggle = document.getElementById("themeToggle");
+        const clearButton = document.getElementById("clearButton");
+        const summarizeForm = document.querySelector(".summarizer-form");
+
+        // Update theme button text according to current theme
+        function updateThemeButton() {
+
+            const isDark =
+                document.documentElement.getAttribute("data-theme") === "dark";
+
+            if (isDark) {
+                themeToggle.textContent = "☀️ Light Mode";
+            } else {
+                themeToggle.textContent = "🌙 Dark Mode";
+            }
+        }
+
+        // Apply saved theme on page load
+        updateThemeButton();
+
+
+        // Dark Mode and Light Mode Toggle
+        themeToggle.addEventListener("click", function () {
+
+            const isDark =
+                document.documentElement.getAttribute("data-theme") === "dark";
+
+            if (isDark) {
+
+                document.documentElement.removeAttribute("data-theme");
+
+                localStorage.setItem("theme", "light");
+
+            } else {
+
+                document.documentElement.setAttribute("data-theme", "dark");
+
+                localStorage.setItem("theme", "dark");
+
+            }
+
+            updateThemeButton();
+
+        });
+
+
+        // Preserve theme when submitting the summarization form
+        summarizeForm.addEventListener("submit", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            localStorage.setItem(
+                "theme",
+                currentTheme === "dark" ? "dark" : "light"
+            );
+
+        });
+
+
+        // Clear Input, Summary and Error Message
+        clearButton.addEventListener("click", function () {
+
+            // Clear textarea
+            document.getElementById("text-input").value = "";
+
+            // Remove generated summary
+            const outputCard = document.querySelector(".output-card");
+
+            if (outputCard) {
+                outputCard.remove();
+            }
+
+            // Remove error message
+            const errorMessage = document.querySelector(".error-message");
+
+            if (errorMessage) {
+                errorMessage.remove();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
