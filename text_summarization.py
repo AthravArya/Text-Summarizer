@@ -1,15 +1,27 @@
 """Text Summarization Using NLP - TF-IDF based extractive summarizer."""
 
 import math
+import os
 from collections import Counter
 
 import nltk
+
+# Vercel pe sirf /tmp writable hota hai
+nltk_data_dir = "/tmp/nltk_data"
+os.makedirs(nltk_data_dir, exist_ok=True)
+if nltk_data_dir not in nltk.data.path:
+    nltk.data.path.append(nltk_data_dir)
+
+# Download required NLTK data to /tmp (skipped if already present)
+for package in ["punkt", "punkt_tab", "stopwords"]:
+    resource_path = f"corpora/{package}" if package == "stopwords" else f"tokenizers/{package}"
+    try:
+        nltk.data.find(resource_path)
+    except LookupError:
+        nltk.download(package, download_dir=nltk_data_dir, quiet=True)
+
 from nltk.corpus import stopwords
 from nltk.tokenize import sent_tokenize, word_tokenize
-
-# Download required NLTK data (skipped quickly if already present)
-for package in ["punkt", "punkt_tab", "stopwords"]:
-    nltk.download(package, quiet=True)
 
 stop_words = set(stopwords.words("english"))
 
