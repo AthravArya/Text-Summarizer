@@ -1,41 +1,46 @@
 """Text Summarization Using NLP - TF-IDF based extractive summarizer."""
 
 import math
-import os
+import re
 from collections import Counter
 
-import nltk
-
-# Vercel pe sirf /tmp writable hota hai
-nltk_data_dir = "/tmp/nltk_data"
-os.makedirs(nltk_data_dir, exist_ok=True)
-if nltk_data_dir not in nltk.data.path:
-    nltk.data.path.append(nltk_data_dir)
-
-# Download required NLTK data to /tmp (skipped if already present)
-for package in ["punkt", "punkt_tab", "stopwords"]:
-    resource_path = f"corpora/{package}" if package == "stopwords" else f"tokenizers/{package}"
-    try:
-        nltk.data.find(resource_path)
-    except LookupError:
-        nltk.download(package, download_dir=nltk_data_dir, quiet=True)
-
-from nltk.corpus import stopwords
-from nltk.tokenize import sent_tokenize, word_tokenize
-
-stop_words = set(stopwords.words("english"))
+# Standard English stopwords (same as NLTK's English stopwords list)
+STOP_WORDS = {
+    "a", "about", "above", "after", "again", "against", "ain", "all", "am", "an",
+    "and", "any", "are", "aren", "aren't", "as", "at", "be", "because", "been",
+    "before", "being", "below", "between", "both", "but", "by", "can", "couldn",
+    "couldn't", "d", "did", "didn", "didn't", "do", "does", "doesn", "doesn't",
+    "doing", "don", "don't", "down", "during", "each", "few", "for", "from",
+    "further", "had", "hadn", "hadn't", "has", "hasn", "hasn't", "have", "haven",
+    "haven't", "having", "he", "he'd", "he'll", "he's", "her", "here", "hers",
+    "herself", "him", "himself", "his", "how", "i", "i'd", "i'll", "i'm", "i've",
+    "if", "in", "into", "is", "isn", "isn't", "it", "it'd", "it'll", "it's", "its",
+    "itself", "just", "ll", "m", "ma", "me", "mightn", "mightn't", "more", "most",
+    "mustn", "mustn't", "my", "myself", "needn", "needn't", "no", "nor", "not",
+    "now", "o", "of", "off", "on", "once", "only", "or", "other", "our", "ours",
+    "ourselves", "out", "over", "own", "re", "s", "same", "shan", "shan't", "she",
+    "she'd", "she'll", "she's", "should", "should've", "shouldn", "shouldn't",
+    "so", "some", "such", "t", "than", "that", "that'll", "the", "their", "theirs",
+    "them", "themselves", "then", "there", "these", "they", "they'd", "they'll",
+    "they're", "they've", "this", "those", "through", "to", "too", "under", "until",
+    "up", "ve", "very", "was", "wasn", "wasn't", "we", "we'd", "we'll", "we're",
+    "we've", "were", "weren", "weren't", "what", "when", "where", "which", "while",
+    "who", "whom", "why", "will", "with", "won", "won't", "wouldn", "wouldn't",
+    "y", "you", "you'd", "you'll", "you're", "you've", "your", "yours", "yourself",
+    "yourselves",
+}
 
 
 def tokenize_sentences(text):
     """Split the text into a list of sentences."""
-    return sent_tokenize(text)
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    return [s.strip() for s in sentences if s.strip()]
 
 
 def remove_stopwords(sentence):
     """Lowercase a sentence, split it into words, and drop stopwords and punctuation."""
-    words = word_tokenize(sentence.lower())
-    # isalpha() keeps only real words (removes punctuation and numbers)
-    return [word for word in words if word.isalpha() and word not in stop_words]
+    words = re.findall(r"[a-zA-Z]+", sentence.lower())
+    return [word for word in words if word not in STOP_WORDS]
 
 
 def calculate_tfidf(sentences):
